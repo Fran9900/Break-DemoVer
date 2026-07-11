@@ -1,0 +1,40 @@
+.post-menu-modal {
+  background-color: hsl(var(--bg-elevated-hsl));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: min(80vw, 400px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeInScale 0.2s ease;
+  box-shadow: var(--shadow-modal);
+}
+
+.post-menu-item {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast);
+}
+
+.post-menu-item:last-child {
+  border-bottom: none;
+}
+
+.post-menu-item:hover {
+  background-color: hsl(var(--bg-secondary-hsl));
+}
+
+.post-menu-item.danger {
+  color: var(--danger-color);
+}
+
+.post-menu-item.cancel {
+  color: var(--text-primary);
+}

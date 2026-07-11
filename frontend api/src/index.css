@@ -1,0 +1,500 @@
+/* ============================================================
+   BREAK! APP — SISTEMA DE DISEÑO GLOBAL
+   Tema: Dark Mode Premium (Instagram-inspired)
+   ============================================================ */
+
+/* ---- 1. GOOGLE FONTS FALLBACK ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ---- 2. VARIABLES DE DISEÑO (CSS Custom Properties) ---- */
+:root {
+  /* Paleta principal en HSL */
+  --bg-primary-hsl: 0, 0%, 0%;
+  --bg-secondary-hsl: 0, 0%, 4%;
+  --bg-elevated-hsl: 0, 0%, 8%;
+  --border-hsl: 0, 0%, 13%;
+  --text-primary-hsl: 0, 0%, 96%;
+  --text-secondary-hsl: 0, 0%, 56%;
+  --text-muted-hsl: 0, 0%, 36%;
+  --accent-hsl: 204, 100%, 48%;
+  --danger-hsl: 353, 83%, 61%;
+  --success-hsl: 142, 68%, 45%;
+  --overlay-hsl: 0, 0%, 0%;
+
+  /* Variables computadas */
+  --background-primary: hsl(var(--bg-primary-hsl));
+  --background-secondary: hsl(var(--bg-secondary-hsl));
+  --background-elevated: hsl(var(--bg-elevated-hsl));
+  --border-color: hsl(var(--border-hsl));
+  --text-primary: hsl(var(--text-primary-hsl));
+  --text-secondary: hsl(var(--text-secondary-hsl));
+  --text-muted: hsl(var(--text-muted-hsl));
+  --accent-color: hsl(var(--accent-hsl));
+  --danger-color: hsl(var(--danger-hsl));
+  --success-color: hsl(var(--success-hsl));
+  --overlay: hsla(var(--overlay-hsl), 0.5);
+
+  /* Sidebar */
+  --sidebar-width: 244px;
+  --sidebar-width-compact: 72px;
+
+  /* Tipografía */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Radios y espaciados */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.5);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.8);
+  --shadow-drawer: 4px 0 24px rgba(0,0,0,0.4);
+
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- 3. RESET GLOBAL ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: calc(14px * var(--zoom-factor, 1));
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: inherit;
+  color: inherit;
+}
+
+input, textarea {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ---- 4. TIPOGRAFÍA ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---- 5. ANIMACIONES GLOBALES ---- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes heartBeat {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.4); }
+  30%  { transform: scale(0.9); }
+  45%  { transform: scale(1.15); }
+  60%  { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toastIn {
+  from { transform: translateY(100px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ---- 6. CLASES UTILITARIAS ---- */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.text-sm { font-size: 0.85rem; }
+.text-xs { font-size: 0.75rem; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--accent-color); }
+.text-danger { color: var(--danger-color); }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-full { width: 100%; }
+.relative { position: relative; }
+.cursor-pointer { cursor: pointer; }
+.select-none { user-select: none; }
+
+/* ---- 7. SKELETON LOADER ---- */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--bg-elevated-hsl)) 25%,
+    hsl(0, 0%, 12%) 50%,
+    hsl(var(--bg-elevated-hsl)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-circle {
+  border-radius: var(--radius-full);
+}
+
+/* ---- 8. SCROLLBAR PERSONALIZADA ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-hsl));
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-muted-hsl));
+}
+
+/* ---- 9. BOTONES GLOBALES ---- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--accent-color);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover  { filter: brightness(1.1); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: hsl(var(--bg-elevated-hsl));
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+.btn-secondary:hover  { background-color: hsl(0, 0%, 14%); }
+.btn-secondary:active { transform: scale(0.97); }
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+  cursor: pointer;
+}
+.btn-ghost:hover { background-color: hsl(var(--bg-elevated-hsl)); }
+
+/* ---- 10. INPUTS ---- */
+.input-field {
+  width: 100%;
+  background-color: hsl(var(--bg-elevated-hsl));
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast);
+}
+.input-field:focus {
+  border-color: var(--text-secondary);
+}
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+/* ---- 11. AVATAR ---- */
+.avatar {
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background-color: hsl(var(--bg-elevated-hsl));
+  flex-shrink: 0;
+}
+
+.avatar-fallback {
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, hsl(204,100%,40%), hsl(280,100%,60%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ---- 12. TOAST NOTIFICATIONS ---- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background-color: hsl(var(--bg-elevated-hsl));
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-modal);
+  animation: toastIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+/* ---- 13. SPINNER ---- */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid hsl(var(--border-hsl));
+  border-top-color: var(--accent-color);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* ---- 14. DIVIDER ---- */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+/* ============================================================
+   TEMAS VISUALES ADICIONALES (Sección 2)
+   ============================================================ */
+
+/* 1. MODO CLARO (Light Mode) */
+body.theme-light {
+  --bg-primary-hsl: 0, 0%, 98%;
+  --bg-secondary-hsl: 0, 0%, 100%;
+  --bg-elevated-hsl: 0, 0%, 93%;
+  --border-hsl: 0, 0%, 86%;
+  --text-primary-hsl: 0, 0%, 8%;
+  --text-secondary-hsl: 0, 0%, 38%;
+  --text-muted-hsl: 0, 0%, 58%;
+  --accent-hsl: 204, 100%, 45%;
+
+  --background-primary: hsl(var(--bg-primary-hsl));
+  --background-secondary: hsl(var(--bg-secondary-hsl));
+  --background-elevated: hsl(var(--bg-elevated-hsl));
+  --border-color: hsl(var(--border-hsl));
+  --text-primary: hsl(var(--text-primary-hsl));
+  --text-secondary: hsl(var(--text-secondary-hsl));
+  --text-muted: hsl(var(--text-muted-hsl));
+  --accent-color: hsl(var(--accent-hsl));
+  --overlay: rgba(0, 0, 0, 0.4);
+}
+
+/* Ajustes finos de hover e inputs para el Modo Claro */
+body.theme-light .btn-secondary:hover {
+  background-color: hsl(0, 0%, 88%);
+}
+body.theme-light .input-field:focus {
+  border-color: var(--accent-color);
+}
+body.theme-light .avatar-fallback {
+  background: linear-gradient(135deg, hsl(204,100%,50%), hsl(280,100%,70%));
+}
+
+/* 2. MODO TRASLÚCIDO (Glassmorphic Mode) */
+body.theme-glass {
+  --bg-primary-hsl: 224, 25%, 5%;
+  --bg-secondary-hsl: 224, 25%, 8%;
+  --bg-elevated-hsl: 224, 25%, 12%;
+  --border-hsl: 224, 15%, 18%;
+  --text-primary-hsl: 0, 0%, 95%;
+  --text-secondary-hsl: 224, 10%, 65%;
+  --text-muted-hsl: 224, 10%, 45%;
+
+  --background-primary: linear-gradient(135deg, #07090e 0%, #12151e 100%);
+  --background-secondary: rgba(15, 19, 28, 0.55);
+  --background-elevated: rgba(25, 31, 45, 0.45);
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  --text-primary: hsl(var(--text-primary-hsl));
+  --text-secondary: hsl(var(--text-secondary-hsl));
+  --text-muted: hsl(var(--text-muted-hsl));
+}
+
+/* Efectos de desenfoque Glassmorphic sobre componentes */
+body.theme-glass .sidebar {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--border-color);
+}
+
+body.theme-glass .post-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--background-secondary);
+  border-color: var(--border-color);
+}
+
+body.theme-glass .post-comment-form {
+  background-color: transparent;
+}
+
+body.theme-glass .explore-filters-bar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--background-secondary);
+  border-color: var(--border-color);
+}
+
+body.theme-glass .create-modal {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background-color: rgba(15, 19, 28, 0.85);
+  border-color: var(--border-color);
+}
+
+body.theme-glass .search-drawer {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--border-color);
+}
+
+body.theme-glass .post-detail-layout {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--background-secondary);
+}
+
+body.theme-glass .comments-section-container {
+  background-color: transparent;
+}
+
+body.theme-glass .settings-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--background-secondary);
+  border-color: var(--border-color);
+}
+
+/* ============================================================
+   PERSONALIZACIÓN DE DISTRIBUCIÓN (Sidebar Compacto Forzado)
+   ============================================================ */
+body.layout-compact .sidebar {
+  width: 72px !important;
+}
+
+body.layout-compact .sidebar-logo-text,
+body.layout-compact .sidebar-item span {
+  display: none !important;
+}
+
+body.layout-compact .sidebar-logo-icon {
+  display: block !important;
+}
+
+body.layout-compact .app-main {
+  margin-left: 72px !important;
+}
+
+body.layout-compact .search-drawer {
+  left: 72px !important;
+}

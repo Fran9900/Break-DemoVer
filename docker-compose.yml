@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  database:
+    image: mongo:latest
+    container_name: breakcore-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build:
+      context: "./backend api"
+    container_name: breakcore-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://database:27017/breakcore
+      - JWT_SECRET=clave_secreta_demo_docker
+      - JWT_EXPIRES_IN=7d
+      - CORS_ORIGIN=http://localhost:5173
+      - EMAIL_ENCRYPTION_KEY=d7a98c8c5c7d81a9c3b8b9f1d0a5e8f498c8c5c7d81a9c3b8b9f1d0a5e8f4123
+      - BLIND_INDEX_SALT=salt_demo_docker
+    depends_on:
+      - database
+
+  frontend:
+    build:
+      context: "./frontend api"
+    container_name: breakcore-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    # Permite exponer Vite en el contenedor
+    command: npm run dev -- --host
+
+volumes:
+  mongo-data:

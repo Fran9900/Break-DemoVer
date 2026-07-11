@@ -1,0 +1,56 @@
+.feed-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px 60px;
+  gap: 32px;
+}
+
+.feed-main {
+  width: 100%;
+  max-width: 468px;
+}
+
+.post-card-skeleton {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.skeleton-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.feed-error {
+  text-align: center;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.feed-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feed-empty h2 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}

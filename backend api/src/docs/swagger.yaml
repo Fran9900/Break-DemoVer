@@ -1,0 +1,907 @@
+openapi: 3.0.0
+info:
+  title: 'BreakCore API'
+  version: 1.0.0
+  description: "API backend de la red social Break!. Permite gestionar usuarios, publicaciones, imágenes, comentarios y etiquetas.\n"
+servers:
+  -
+    url: 'http://localhost:3000'
+    description: 'Servidor local'
+security:
+  -
+    bearerAuth: []
+tags:
+  -
+    name: Auth
+  -
+    name: Users
+  -
+    name: Posts
+  -
+    name: PostImages
+  -
+    name: Comments
+  -
+    name: Tags
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterInput:
+      type: object
+      required:
+        - nickName
+        - email
+        - password
+      properties:
+        nickName:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+    LoginInput:
+      type: object
+      required:
+        - emailOrNickName
+        - password
+      properties:
+        emailOrNickName:
+          type: string
+        password:
+          type: string
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        nickName:
+          type: string
+        email:
+          type: string
+    UserInput:
+      type: object
+      required:
+        - nickName
+        - email
+        - password
+      properties:
+        nickName:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+    Post:
+      type: object
+      properties:
+        id:
+          type: string
+        description:
+          type: string
+        userId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    PostInput:
+      type: object
+      required:
+        - description
+        - userId
+      properties:
+        description:
+          type: string
+        userId:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        images:
+          type: array
+          items:
+            type: string
+    PostImage:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        postId:
+          type: string
+    PostImageInput:
+      type: object
+      required:
+        - url
+        - postId
+      properties:
+        url:
+          type: string
+        postId:
+          type: string
+    Comment:
+      type: object
+      properties:
+        id:
+          type: string
+        content:
+          type: string
+        userId:
+          type: string
+        postId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    CommentInput:
+      type: object
+      required:
+        - content
+        - userId
+        - postId
+      properties:
+        content:
+          type: string
+        userId:
+          type: string
+        postId:
+          type: string
+    Tag:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    TagInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+paths:
+  /auth/register:
+    post:
+      tags:
+        - Auth
+      summary: 'Registrar un nuevo usuario'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+      responses:
+        '201':
+          description: 'Registro exitoso'
+        '400':
+          description: 'Datos inválidos o usuario/email duplicado'
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: 'Iniciar sesión y obtener JWT'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      responses:
+        '200':
+          description: 'Inicio de sesión exitoso'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: 'Credenciales incorrectas'
+  /auth/me:
+    get:
+      tags:
+        - Auth
+      summary: 'Obtener el perfil del usuario autenticado'
+      security:
+        -
+          bearerAuth: []
+      responses:
+        '200':
+          description: 'Perfil obtenido correctamente'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: 'No autorizado (falta token o token inválido)'
+  /users:
+    get:
+      tags:
+        - Users
+      summary: 'Listar usuarios'
+      responses:
+        '200':
+          description: 'Lista de usuarios'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Users
+      summary: 'Crear usuario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '201':
+          description: 'Usuario creado'
+        '400':
+          description: 'Datos inválidos'
+        '409':
+          description: 'nickName ya existente'
+      security: []
+  '/users/{id}':
+    get:
+      tags:
+        - Users
+      summary: 'Obtener usuario por id'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Usuario encontrado'
+        '404':
+          description: 'Usuario no encontrado'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - Users
+      summary: 'Actualizar usuario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '200':
+          description: 'Usuario actualizado'
+        '404':
+          description: 'Usuario no encontrado'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Users
+      summary: 'Eliminar usuario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Usuario eliminado'
+        '404':
+          description: 'Usuario no encontrado'
+      security:
+        -
+          bearerAuth: []
+  '/users/{id}/follow':
+    post:
+      tags:
+        - Users
+      summary: 'Seguir a un usuario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 'ID del usuario que va a seguir a otro'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - targetUserId
+              properties:
+                targetUserId:
+                  type: string
+                  description: 'ID del usuario al que se desea seguir'
+      responses:
+        '200':
+          description: 'Usuario seguido correctamente'
+        '400':
+          description: 'No puedes seguirte a ti mismo'
+        '404':
+          description: 'Usuario no encontrado'
+      security:
+        -
+          bearerAuth: []
+  '/users/{id}/unfollow':
+    delete:
+      tags:
+        - Users
+      summary: 'Dejar de seguir a un usuario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 'ID del usuario que va a dejar de seguir a otro'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - targetUserId
+              properties:
+                targetUserId:
+                  type: string
+                  description: 'ID del usuario al que se desea dejar de seguir'
+      responses:
+        '200':
+          description: 'Dejaste de seguir al usuario'
+        '404':
+          description: 'Usuario no encontrado'
+      security:
+        -
+          bearerAuth: []
+  /posts:
+    get:
+      tags:
+        - Posts
+      summary: 'Listar posts'
+      responses:
+        '200':
+          description: 'Lista de posts con imágenes y etiquetas'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Posts
+      summary: 'Crear post'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+      responses:
+        '201':
+          description: 'Post creado'
+        '400':
+          description: 'Datos inválidos o usuario inexistente'
+      security:
+        -
+          bearerAuth: []
+  '/posts/{id}':
+    get:
+      tags:
+        - Posts
+      summary: 'Obtener post por id (incluye comentarios visibles)'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Post encontrado'
+        '404':
+          description: 'Post no encontrado'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - Posts
+      summary: 'Actualizar descripción del post'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+      responses:
+        '200':
+          description: 'Post actualizado'
+        '404':
+          description: 'Post no encontrado'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Posts
+      summary: 'Eliminar post'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Post eliminado'
+        '404':
+          description: 'Post no encontrado'
+      security:
+        -
+          bearerAuth: []
+  '/posts/{id}/tags':
+    post:
+      tags:
+        - Posts
+      summary: 'Asociar una etiqueta a un post'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tagId
+              properties:
+                tagId:
+                  type: string
+      responses:
+        '200':
+          description: 'Etiqueta asociada'
+        '404':
+          description: 'Post o etiqueta no encontrados'
+      security:
+        -
+          bearerAuth: []
+  '/posts/{id}/tags/{tagId}':
+    delete:
+      tags:
+        - Posts
+      summary: 'Quitar una etiqueta de un post'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        -
+          name: tagId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Etiqueta desasociada'
+        '404':
+          description: 'Post o etiqueta no encontrados'
+      security:
+        -
+          bearerAuth: []
+  '/posts/{id}/like':
+    post:
+      tags:
+        - Posts
+      summary: 'Dar Me gusta a un post'
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Me gusta registrado correctamente'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  likesCount: {type: integer}
+        '401':
+          description: 'No autorizado'
+        '404':
+          description: 'Post no encontrado'
+    delete:
+      tags:
+        - Posts
+      summary: 'Quitar Me gusta de un post'
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Me gusta eliminado correctamente'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  likesCount: {type: integer}
+        '401':
+          description: 'No autorizado'
+        '404':
+          description: 'Post no encontrado'
+  /postimages:
+    get:
+      tags:
+        - PostImages
+      summary: 'Listar imágenes'
+      responses:
+        '200':
+          description: 'Lista de imágenes'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - PostImages
+      summary: 'Agregar imagen a un post'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - postId
+                - image
+              properties:
+                postId:
+                  type: string
+                  description: 'ID del post al que pertenece la imagen'
+                image:
+                  type: string
+                  format: binary
+                  description: 'Archivo de imagen a subir'
+      responses:
+        '201':
+          description: 'Imagen creada'
+        '400':
+          description: 'Datos inválidos o post inexistente'
+      security:
+        -
+          bearerAuth: []
+  '/postimages/{id}':
+    get:
+      tags:
+        - PostImages
+      summary: 'Obtener imagen por id'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Imagen encontrada'
+        '404':
+          description: 'Imagen no encontrada'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - PostImages
+      summary: 'Eliminar imagen'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Imagen eliminada'
+        '404':
+          description: 'Imagen no encontrada'
+      security:
+        -
+          bearerAuth: []
+  /comments:
+    get:
+      tags:
+        - Comments
+      summary: 'Listar comentarios'
+      responses:
+        '200':
+          description: 'Lista de comentarios'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Comments
+      summary: 'Crear comentario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentInput'
+      responses:
+        '201':
+          description: 'Comentario creado'
+        '400':
+          description: 'Datos inválidos, post o usuario inexistente'
+      security:
+        -
+          bearerAuth: []
+  '/comments/{id}':
+    get:
+      tags:
+        - Comments
+      summary: 'Obtener comentario por id'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Comentario encontrado'
+        '404':
+          description: 'Comentario no encontrado'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - Comments
+      summary: 'Actualizar comentario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: 'Comentario actualizado'
+        '404':
+          description: 'Comentario no encontrado'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Comments
+      summary: 'Eliminar comentario'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Comentario eliminado'
+        '404':
+          description: 'Comentario no encontrado'
+      security:
+        -
+          bearerAuth: []
+  /tags:
+    get:
+      tags:
+        - Tags
+      summary: 'Listar etiquetas'
+      responses:
+        '200':
+          description: 'Lista de etiquetas'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Tags
+      summary: 'Crear etiqueta'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagInput'
+      responses:
+        '201':
+          description: 'Etiqueta creada'
+        '400':
+          description: 'Datos inválidos'
+        '409':
+          description: 'Nombre de etiqueta ya existente'
+      security:
+        -
+          bearerAuth: []
+  '/tags/{id}':
+    get:
+      tags:
+        - Tags
+      summary: 'Obtener etiqueta por id'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Etiqueta encontrada'
+        '404':
+          description: 'Etiqueta no encontrada'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - Tags
+      summary: 'Actualizar etiqueta'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagInput'
+      responses:
+        '200':
+          description: 'Etiqueta actualizada'
+        '404':
+          description: 'Etiqueta no encontrada'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Tags
+      summary: 'Eliminar etiqueta'
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'Etiqueta eliminada'
+        '404':
+          description: 'Etiqueta no encontrada'
+      security:
+        -
+          bearerAuth: []
+  '/users/{id}/avatar':
+    post:
+      tags:
+        - Users
+      summary: 'Subir foto de perfil localmente'
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 'ID del usuario'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - avatar
+              properties:
+                avatar:
+                  type: string
+                  format: binary
+                  description: 'Archivo de imagen para el avatar'
+      responses:
+        '200':
+          description: 'Avatar actualizado correctamente'
+        '400':
+          description: 'Error al subir la imagen'
+        '403':
+          description: 'Acción no permitida'

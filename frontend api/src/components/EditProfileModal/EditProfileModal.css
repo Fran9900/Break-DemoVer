@@ -1,0 +1,130 @@
+.edit-profile-modal {
+  background-color: hsl(var(--bg-secondary-hsl));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: min(90vw, 420px);
+  display: flex;
+  flex-direction: column;
+  animation: fadeInScale 0.2s ease;
+  box-shadow: var(--shadow-modal);
+}
+
+.edit-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  position: relative;
+  min-height: 52px;
+}
+
+.edit-profile-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+}
+
+.edit-profile-close {
+  position: absolute;
+  right: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  transition: color var(--transition-fast);
+  border: none;
+  background: none;
+}
+
+.edit-profile-close:hover {
+  color: var(--text-primary);
+}
+
+.edit-profile-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit-profile-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.edit-profile-avatar-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: hsl(var(--bg-elevated-hsl));
+}
+
+.edit-profile-avatar-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.edit-profile-avatar-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.edit-profile-avatar-container:hover .edit-profile-avatar-overlay {
+  opacity: 1;
+}
+
+.edit-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edit-profile-help-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.edit-profile-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.edit-bio-textarea {
+  resize: none;
+  line-height: 1.5;
+  font-family: var(--font-sans);
+}
+
+.edit-profile-char-count {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.edit-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
